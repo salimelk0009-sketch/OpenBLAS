@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Best Friend - مقهى الصديق الأفضل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6F4E37;
+            --secondary: #C4A77D;
+            --dark: #2C1810;
+            --light: #FDF8F3;
+            --accent: #E8D5B7;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .lang-switch:hover {
+            transform: scale(1.05);
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 24, 16, 0.7), rgba(44, 24, 16, 0.7)),
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--secondary);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        section {
+            padding: 5rem 10%;
+        }
+
+        .about {
+            background: var(--white);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 var(--secondary);
+        }
+
+        .menu {
+            background: var(--light);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .menu-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .menu-item p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            display: block;
+            margin-top: 1rem;
+            font-size: 1.4rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .hours {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .hours-item {
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+
+        .hours-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .contact {
+            background: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: var(--dark);
+        }
+
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+        }
+
+        [lang="en"] .hero-content p {
+            direction: ltr;
+        }
+
+        [lang="en"] {
+            direction: ltr;
+        }
+
+        [lang="en"] header {
+            direction: ltr;
+        }
+
+        [lang="en"] .nav-links {
+            flex-direction: row-reverse;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">The Best <span>Friend</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                <li><a href="#about" data-ar="عن المقهى" data-en="About">عن المقهى</a></li>
+                <li><a href="#menu" data-ar="القائمة" data-en="Menu">القائمة</a></li>
+                <li><a href="#hours" data-ar="أوقات العمل" data-en="Hours">أوقات العمل</a></li>
+                <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+                <li><button class="lang-switch" onclick="toggleLang()">EN</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>The Best <span>Friend</span></h1>
+            <p data-ar="أفضل مكان للاسترخاء والاستمتاع بأفضل أنواع القهوة في أجواء دافئة ومريحة" data-en="The best place to relax and enjoy the finest coffee in a warm and comfortable atmosphere">أفضل مكان للاسترخاء والاستمتاع بأفضل أنواع القهوة في أجواء دافئة ومريحة</p>
+            <a href="#menu" class="cta-btn" data-ar="شاهد قائمتنا" data-en="View Menu">شاهد قائمتنا</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title" data-ar="عن المقهى" data-en="About Us">عن المقهى</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p data-ar="مقهى The Best Friend هو وجهتكم المثالية للاسترخاء والاستمتاع بلحظات لا تُنسى. نحن نقدم أجود أنواع القهوة المستوردة من أفضل المزارع حول العالم، محمصة بطرق تقليدية للحفاظ على نكهتها الأصيلة." data-en="The Best Friend Cafe is your perfect destination for relaxation and unforgettable moments. We serve the finest coffee imported from the best farms around the world, roasted in traditional ways to preserve its authentic flavor.">مقهى The Best Friend هو وجهتكم المثالية للاسترخاء والاستمتاع بلحظات لا تُنسى. نحن نقدم أجود أنواع القهوة المستوردة من أفضل المزارع حول العالم، محمصة بطرق تقليدية للحفاظ على نكهتها الأصيلة.</p>
+                <p data-ar="نحن نؤمن أن المقهى هو المكان الذي يجتمع فيه الأصدقاء، donde las risas fluyen y los momentos se vuelven especiales. لذلك نسعى دائماً لتقديم تجربة فريدة تستحقها أنت وأصدقاؤك." data-en="We believe that a cafe is where friends gather, where laughter flows and moments become special. That's why we always strive to provide a unique experience that you and your friends deserve.">نحن نؤمن أن المقهى هو المكان الذي يجتمع فيه الأصدقاء، donde las risas fluyen y los momentos se vuelven especiales. لذلك نسعى دائماً لتقديم تجربة فريدة تستحقها أنت وأصدقاؤك.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="Coffee Shop">
+            </div>
+        </div>
+    </section>
+
+    <section class="menu" id="menu">
+        <h2 class="section-title" data-ar="قائمنا" data-en="Our Menu">قائمنا</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-icon">☕</div>
+                <h3 data-ar="اسبريسو" data-en="Espresso">اسبريسو</h3>
+                <p data-ar="قهوة عربية محمصة بشكل مثالي" data-en="Perfectly roasted Arabic coffee">قهوة عربية محمصة بشكل مثالي</p>
+                <span class="price">12 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🥛</div>
+                <h3 data-ar="لاتيه" data-en="Latte">لاتيه</h3>
+                <p data-ar="قهوه بالحليب الكريمي" data-en="Coffee with creamy milk">قهوه بالحليب الكريمي</p>
+                <span class="price">18 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🧊</div>
+                <h3 data-ar="ايس كافيه" data-en="Iced Coffee">ايس كافيه</h3>
+                <p data-ar="قهوه مثلجة منعشة" data-en="Refreshing iced coffee">قهوه مثلجة منعشة</p>
+                <span class="price">16 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🍵</div>
+                <h3 data-ar="موخاتو" data-en="Mocha">موخاتو</h3>
+                <p data-ar="قهوه بالشوكولاتة الكريمية" data-en="Coffee with creamy chocolate">قهوه بالشوكولاتة الكريمية</p>
+                <span class="price">20 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">☕</div>
+                <h3 data-ar="كابوتشينو" data-en="Cappuccino">كابوتشينو</h3>
+                <p data-ar="قهوه ايطالية كلاسيكية" data-en="Classic Italian coffee">قهوه ايطالية كلاسيكية</p>
+                <span class="price">17 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🍂</div>
+                <h3 data-ar="شاي" data-en="Tea">شاي</h3>
+                <p data-ar="شاي متنوع بالنكهات" data-en="Various flavored teas">شاي متنوع بالنكهات</p>
+                <span class="price">10 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🧁</div>
+                <h3 data-ar="كيك" data-en="Cake">كيك</h3>
+                <p data-ar="حلويات طازجة يومياً" data-en="Fresh pastries daily">حلويات طازجة يومياً</p>
+                <span class="price">15 ر.س</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🥐</div>
+                <h3 data-ar="croissant" data-en="Croissant">croissant</h3>
+                <p data-ar="فطائر الفرنسية الذهبية" data-en="Golden French pastries">فطائر الفرنسية الذهبية</p>
+                <span class="price">12 ر.س</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="hours" id="hours">
+        <h2 class="section-title" data-ar="أوقات العمل" data-en="Opening Hours">أوقات العمل</h2>
+        <div class="hours-grid">
+            <div class="hours-item">
+                <h3 data-ar="السبت - الخميس" data-en="Saturday - Thursday">السبت - الخميس</h3>
+                <p>7:00 ص - 12:00 م</p>
+            </div>
+            <div class="hours-item">
+                <h3 data-ar="الجمعة" data-en="Friday">الجمعة</h3>
+                <p>2:00 م - 12:00 م</p>
+            </div>
+            <div class="hours-item">
+                <h3 data-ar="العنوان" data-en="Location">العنوان</h3>
+                <p data-ar="الرياض، حي الازدهار" data-en="Riyadh, Al-Ezdihar District">الرياض، حي الازدهار</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4 data-ar="العنوان" data-en="Address">العنوان</h4>
+                        <p data-ar="الرياض، حي الازدهار، شارع العليا" data-en="Riyadh, Al-Ezdihar District, Al-Ola Street">الرياض، حي الازدهار، شارع العليا</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4 data-ar="الهاتف" data-en="Phone">الهاتف</h4>
+                        <p>+966 55 123 4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <h4 data-ar="البريد" data-en="Email">البريد</h4>
+                        <p>info@thebestfriend.com</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="submitForm(event)">
+                <input type="text" placeholder="الاسم" data-ar-placeholder="الاسم" data-en-placeholder="Name" required>
+                <input type="email" placeholder="البريد الإلكتروني" data-ar-placeholder="البريد الإلكتروني" data-en-placeholder="Email" required>
+                <textarea placeholder="الرسالة" data-ar-placeholder="الرسالة" data-en-placeholder="Message" required></textarea>
+                <button type="submit" data-ar="إرسال" data-en="Send">إرسال</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 The Best Friend. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'ar';
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.querySelector('.lang-switch').textContent = currentLang === 'ar' ? 'EN' : 'ع';
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = el.dataset[currentLang === 'ar' ? 'ar' : 'en'] ? el.dataset[currentLang === 'ar' ? 'ar' : 'en'] : el.placeholder;
+                } else if (el.tagName === 'BUTTON') {
+                    el.textContent = el.dataset[currentLang === 'ar' ? 'ar' : 'en'] || el.textContent;
+                } else {
+                    el.textContent = el.dataset[currentLang === 'ar' ? 'ar' : 'en'] || el.textContent;
+                }
+            });
+
+            document.querySelectorAll('input, textarea').forEach(el => {
+                if (el.type !== 'submit') {
+                    el.placeholder = el.dataset[currentLang === 'ar' ? 'ar-placeholder' : 'en-placeholder'] || '';
+                }
+            });
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            alert(currentLang === 'ar' ? 'شكراً لك! تم إرسال رسالتك بنجاح.' : 'Thank you! Your message has been sent successfully.');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
